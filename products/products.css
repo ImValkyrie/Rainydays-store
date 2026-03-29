@@ -1,0 +1,164 @@
+.products-page {
+  flex: 1;
+  padding: 2rem;
+}
+
+.products-heading {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #003641;
+}
+
+.products-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(240px, 1fr));
+  gap: 2rem;
+}
+
+.product-card {
+  position: relative;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  background: #fff;
+}
+
+.product-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 1rem;
+}
+
+.product-card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #003641;
+}
+
+.price {
+  margin-bottom: 1rem;
+}
+
+.price .old {
+  text-decoration: line-through;
+  color: #666;
+  margin-right: 0.4rem;
+}
+
+.price .new {
+  color: red;
+  font-weight: bold;
+  margin-right: 0.4rem;
+}
+
+.price .discount {
+  color: red;
+}
+
+.details-btn {
+  display: inline-block;
+  background: #003641;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 20px;
+  padding: 0.6rem 1.2rem;
+}
+
+.details-btn:hover {
+  color: grey;
+}
+
+.sale-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: red;
+  color: #fff;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  font-weight: bold;
+}
+
+.loading-message,
+.error-message {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.error-message {
+  color: red;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: #003641;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: grey;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.filter-group label {
+  font-weight: bold;
+  color: #003641;
+}
+
+.filter-group select {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  min-width: 160px;
+  height: 40px;
+}
+
+.results-count {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #003641;
+  font-weight: bold;
+}
+
+.reset-btn {
+  background: #003641;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+
+  height: 40px;
+}
+
+.reset-btn:hover {
+  color: grey;
+}
+
+@media (max-width: 768px) {
+  .products-container {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+  }
+}

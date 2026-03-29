@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your order has been completed!">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Rainydays - Payment complete</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../paymentcompleted/paymentcomplete.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="left">
+      ★★★★☆ Over 100,000 total recommendations
+    </div>
+    <div class="right">
+      ✓ Free shipping in the EU over 100 euro &nbsp;&nbsp; ✓ Scandinavian quality
+    </div>
+  </header>
+
+  <nav class="navbar">
+    <div class="logo">
+      <a href="../index.html">
+        <img src="../images/RainyDays_Logo.png" alt="Rainydays Logo">
+      </a>
+    </div>
+  </nav>
+
+  <main class="payment-box">
+    <h1>Payment completed!</h1>
+    <p>Thank you for the order! In a few moments you will receive an email confirming your purchase.</p>
+    <p>When your order is packed and sorted we will send you a new email with your tracking number.</p>
+
+    <div class="pc-content">
+      <div class="pc-left">
+        <h3 class="pc-subtitle">Order details:</h3>
+        <div id="order-items">
+          <p class="loading-message">Loading order details...</p>
+        </div>
+      </div>
+
+      <div class="pc-right">
+        <h3 class="pc-subtitle">Order number:</h3>
+        <p id="order-number">Loading...</p>
+
+        <div class="newsletter-right">
+          <p>Sign up to our newsletter:</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" id="newsletter-email" placeholder="Your email..." aria-label="Your email">
+            <button type="submit">Sign Up</button>
+          </form>
+          <p id="newsletter-message" class="newsletter-message"></p>
+        </div>
+
+        <div class="confirmation-actions">
+          <a href="../index.html" class="btn-home">Back to homepage</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-section">
+      <a href="#">Help center</a><br>
+      <a href="#">About us</a>
+    </div>
+
+    <div class="footer-section">
+      <p>Always safe payments:</p>
+      <i class="fa-brands fa-cc-mastercard"></i>
+      <i class="fa-brands fa-cc-visa"></i>
+    </div>
+
+    <div class="footer-section">
+      <a href="../contact.html" class="footer-link">
+        Customer support
+        <i class="fa-solid fa-headset"></i>
+      </a>
+    </div>
+
+    <div class="footer-logo">
+      <a href="../index.html">
+        <img src="../images/RainyDays_Logo.png" alt="Rainydays Logo">
+      </a>
+    </div>
+
+    <div class="footer-section">
+      <p>We deliver with:</p>
+      <i class="fa-solid fa-truck"></i> <span class="delivery-text">UPS Delivery</span>
+    </div>
+
+    <div class="footer-section footer-legal">
+      <p><a href="#">Legal and others</a></p>
+    </div>
+
+    <div class="footer-section">
+      <p>Follow us</p>
+      <div class="social-icons">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="paymentcomplete.js"></script>
+</body>
+</html>

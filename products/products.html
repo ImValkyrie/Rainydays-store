@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A list of our jackets here at Rainydays." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <title>Rainydays - Products</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="products.css" />
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="left">
+      ★★★★☆ Over 100,000 total recommendations
+    </div>
+    <div class="right">
+      ✓ Free shipping in the EU over 100 euro &nbsp;&nbsp; ✓ Scandinavian quality
+    </div>
+  </header>
+
+  <nav class="navbar">
+    <div class="logo">
+      <a href="../index.html">
+        <img src="../images/RainyDays_Logo.png" alt="Rainydays Logo" />
+      </a>
+    </div>
+
+    <div class="header-actions">
+      <form class="search-form" id="search-form">
+        <input type="text" name="q" id="search-input" placeholder="Search..." />
+        <button type="submit" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+
+      <a href="../login.html" class="icon-link" aria-label="Login">
+        <i class="fa-solid fa-user"></i>
+      </a>
+
+      <a href="../checkout/checkout.html" class="icon-link" id="cart-icon-link" aria-label="Shopping cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cart-count" class="cart-count">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="products-page">
+    <a href="../index.html" class="back-link">Go back</a>
+
+    <h1 class="products-heading">All Jackets</h1>
+
+    <section class="filters">
+      <div class="filter-group">
+        <label for="gender-filter">Gender</label>
+        <select id="gender-filter">
+          <option value="all">All</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="tag-filter">Category</label>
+        <select id="tag-filter">
+          <option value="all">All</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <button type="button" id="reset-filters-btn" class="reset-btn">Reset filters</button>
+      </div>
+    </section>
+
+    <div id="products-container" class="products-container">
+      <p class="loading-message">Loading products...</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-section">
+      <a href="#">Help center</a><br />
+      <a href="#">About us</a>
+    </div>
+
+    <div class="footer-section">
+      <p>Always safe payments:</p>
+      <i class="fa-brands fa-cc-mastercard"></i>
+      <i class="fa-brands fa-cc-visa"></i>
+    </div>
+
+    <div class="footer-section">
+      <a href="../contact.html" class="footer-link">
+        Customer support
+        <i class="fa-solid fa-headset"></i>
+      </a>
+    </div>
+
+    <div class="footer-logo">
+      <a href="../index.html">
+        <img src="../images/RainyDays_Logo.png" alt="Rainydays Logo" />
+      </a>
+    </div>
+
+    <div class="footer-section">
+      <p>We deliver with:</p>
+      <i class="fa-solid fa-truck"></i> <span class="delivery-text">UPS Delivery</span>
+    </div>
+
+    <div class="footer-section footer-legal">
+      <a href="#">Legal and others</a>
+    </div>
+
+    <div class="footer-section">
+      <p>Follow us</p>
+      <div class="social-icons">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complete the order of your new jacket from Rainydays here!">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Rainydays - Checkout</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../checkout/checkout.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="left">
+      <h1>
+        <a href="../products/products.html" class="icon-link checkout-back-link">
+          <i class="fa-solid fa-arrow-left"></i>
+          Continue shopping
+        </a>
+      </h1>
+    </div>
+  </header>
+
+  <div class="logo">
+    <a href="../index.html">
+      <img src="../images/RainyDays_Logo.png" alt="Rainydays Logo">
+    </a>
+  </div>
+
+  <main class="checkout-grid">
+    <!-- LEFT -->
+    <section class="order-summary card bag">
+      <h2>1. Your shopping bag</h2>
+
+      <div id="checkout-items">
+        <p class="loading-message">Loading cart...</p>
+      </div>
+
+      <div class="promo">
+        <p>Promo code?</p>
+        <div class="promo-row">
+          <input type="text" placeholder="Enter code" aria-label="Promo code">
+          <button type="button" class="btn-outline">Apply</button>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="totals">
+        <div><span>Subtotal</span><strong id="subtotal-price">€0.00</strong></div>
+        <div><span>Discount</span><strong class="disc" id="discount-price">€0.00</strong></div>
+        <div><span>Shipping cost</span><strong id="shipping-price">€6.90</strong></div>
+      </div>
+
+      <div class="grand">
+        <span>Total price</span>
+        <strong id="grand-total">€0.00</strong>
+      </div>
+    </section>
+
+    <!-- RIGHT -->
+    <section class="card pay">
+      <h2>2. Payment method and delivery information</h2>
+
+      <div class="pay-grid">
+        <!-- Shipping -->
+        <section class="panel">
+          <h3>Shipping method</h3>
+
+          <label class="ship-option">
+            <input type="radio" name="shipping" value="6.9" checked>
+            <span class="ship-text">
+              Delivered to nearest postal office
+              <small>(3 - 4 working days)</small>
+            </span>
+          </label>
+
+          <label class="ship-option">
+            <input type="radio" name="shipping" value="7.9">
+            <span class="ship-text">
+              Home delivery <small>(+ €7.90)</small>
+              <small>(2 - 3 working days)</small>
+            </span>
+          </label>
+        </section>
+
+        <!-- Payment -->
+        <section class="panel pay-panel">
+          <h3>Payment method</h3>
+
+          <div class="card-logos" aria-hidden="true">
+            <i class="fa-brands fa-cc-visa"></i>
+            <i class="fa-brands fa-cc-mastercard"></i>
+          </div>
+
+          <label class="field">
+            <input type="text" id="cardholder-name" placeholder="Cardholder's name..." aria-label="Cardholder name">
+          </label>
+
+          <label class="field">
+            <input type="text" id="card-number" placeholder="Card number..." aria-label="Card number" inputmode="numeric">
+          </label>
+
+          <div class="row-2 payment-small-row">
+            <label class="field">
+              <input type="text" id="expiration-date" placeholder="Expiration date" aria-label="Expiration date">
+            </label>
+
+            <label class="field">
+              <input type="text" id="cvc" placeholder="CCV/CVC" aria-label="CCV/CVC" inputmode="numeric">
+            </label>
+          </div>
+
+          <button type="button" class="btn-primary pay-now" id="pay-now-btn">Pay now</button>
+        </section>
+
+        <!-- Address -->
+        <section class="panel address">
+          <h3>Delivery address</h3>
+
+          <div class="row-2">
+            <label class="field">
+              <input type="text" id="first-name" placeholder="First name" aria-label="First name">
+            </label>
+            <label class="field">
+              <input type="text" id="last-name" placeholder="Last name" aria-label="Last name">
+            </label>
+          </div>
+
+          <label class="field">
+            <input type="email" id="email" placeholder="Email" aria-label="Email">
+          </label>
+
+          <label class="field">
+            <input type="text" id="street" placeholder="Street name and number" aria-label="Street">
+          </label>
+
+          <div class="row-2">
+            <label class="field">
+              <input type="text" id="zip-code" placeholder="Zip code" aria-label="Zip code">
+            </label>
+            <label class="field">
+              <input type="text" id="city" placeholder="City" aria-label="City">
+            </label>
+          </div>
+
+          <label class="field">
+            <input type="tel" id="phone" placeholder="Phone number" aria-label="Phone number">
+          </label>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="checkout.js"></script>
+</body>
+</html>
