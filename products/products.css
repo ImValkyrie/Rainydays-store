@@ -61,6 +61,11 @@
   color: red;
 }
 
+.price .regular {
+  color: #003641;
+  font-weight: bold;
+}
+
 .details-btn {
   display: inline-block;
   background: #003641;

@@ -3,6 +3,7 @@ const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search-input");
 const genderFilter = document.getElementById("gender-filter");
 const tagFilter = document.getElementById("tag-filter");
+const priceSort = document.getElementById("price-sort");
 const resetFiltersBtn = document.getElementById("reset-filters-btn");
 
 const API_URL = "https://v2.api.noroff.dev/rainy-days";
@@ -10,7 +11,8 @@ const API_URL = "https://v2.api.noroff.dev/rainy-days";
 let allProducts = [];
 
 async function fetchProducts() {
-  productsContainer.innerHTML = '<p class="loading-message">Loading products...</p>';
+  productsContainer.innerHTML =
+    '<p class="loading-message">Loading products...</p>';
 
   try {
     const response = await fetch(API_URL);
@@ -64,14 +66,17 @@ function renderProducts(products) {
   productsContainer.innerHTML = "";
 
   if (!products.length) {
-    productsContainer.innerHTML = '<p class="error-message">No products found.</p>';
+    productsContainer.innerHTML =
+      '<p class="error-message">No products found.</p>';
     return;
   }
 
   for (const product of products) {
     const isOnSale = product.discountedPrice < product.price;
     const discountPercent = isOnSale
-      ? Math.round(((product.price - product.discountedPrice) / product.price) * 100)
+      ? Math.round(
+          ((product.price - product.discountedPrice) / product.price) * 100,
+        )
       : 0;
 
     const productCard = document.createElement("div");
@@ -87,7 +92,7 @@ function renderProducts(products) {
             ? `<span class="old">€${product.price}</span>
                <span class="new">€${product.discountedPrice}</span>
                <span class="discount">-${discountPercent}%</span>`
-            : `<span class="new">€${product.price}</span>`
+            : `<span class="regular">€${product.price}</span>`
         }
       </p>
       <a href="../productdetails/productdetails.html?id=${product.id}" class="details-btn">
@@ -99,10 +104,15 @@ function renderProducts(products) {
   }
 }
 
+function getProductPrice(product) {
+  return product.discountedPrice ?? product.price;
+}
+
 function applyFilters() {
   const searchValue = (searchInput?.value || "").trim().toLowerCase();
   const selectedGender = genderFilter?.value || "all";
   const selectedTag = tagFilter?.value || "all";
+  const selectedSort = priceSort?.value || "all";
 
   let filteredProducts = [...allProducts];
 
@@ -123,7 +133,7 @@ function applyFilters() {
   if (selectedGender !== "all") {
     filteredProducts = filteredProducts.filter(
       (product) =>
-        (product.gender || "").toLowerCase() === selectedGender.toLowerCase()
+        (product.gender || "").toLowerCase() === selectedGender.toLowerCase(),
     );
   }
 
@@ -132,11 +142,16 @@ function applyFilters() {
       (product) =>
         Array.isArray(product.tags) &&
         product.tags.some(
-          (tag) => tag.toLowerCase() === selectedTag.toLowerCase()
-        )
+          (tag) => tag.toLowerCase() === selectedTag.toLowerCase(),
+        ),
     );
   }
 
+  if (selectedSort === "low-to-high") {
+    filteredProducts.sort((a, b) => getProductPrice(a) - getProductPrice(b));
+  } else if (selectedSort === "high-to-low") {
+    filteredProducts.sort((a, b) => getProductPrice(b) - getProductPrice(a));
+  }
   renderProducts(filteredProducts);
 }
 
@@ -160,6 +175,7 @@ function resetFilters() {
   if (searchInput) searchInput.value = "";
   if (genderFilter) genderFilter.value = "all";
   if (tagFilter) tagFilter.value = "all";
+  if (priceSort) priceSort.value = "default";
   renderProducts(allProducts);
 }
 
@@ -184,6 +200,10 @@ if (genderFilter) {
 
 if (tagFilter) {
   tagFilter.addEventListener("change", applyFilters);
+}
+
+if (priceSort) {
+  priceSort.addEventListener("change", applyFilters);
 }
 
 if (resetFiltersBtn) {
